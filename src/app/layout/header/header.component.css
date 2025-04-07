@@ -1,0 +1,172 @@
+.navbar {
+  z-index: 10;
+  top: 0;
+  width: 100%;
+  height: 74px;
+  position: fixed;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background-color: cadetblue;
+
+}
+
+.navbar-brand {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.navbar-toggler {
+  display: none;
+}
+
+.navbar-collapse {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 2rem;
+  font-size: 18px;
+}
+
+.navbar-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.actions {
+  position: relative;
+}
+
+.navbar-avatar {
+
+}
+
+.actions .dropdown-menu {
+  right: 0;
+  display: none;
+  position: absolute;
+}
+
+.actions:hover .dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 4px;
+  /* background-color: #123A; */
+  background-color: #123f;
+}
+
+.navbar-actions .dropdown-menu a,
+.navbar-actions .dropdown-menu button {
+  white-space: nowrap;
+  text-decoration: none;
+  color: white;
+  padding: 10px;
+}
+
+.navbar-actions .dropdown-menu a:hover {
+  background-color: #f4f4f4;
+  color: #000;
+}
+
+.dropdown-menu::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background-color: #123f;
+  position: absolute;
+  top: -4px;
+  right: 16px;
+  transform: rotate(45deg);
+}
+
+
+
+.notification {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.notification:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.notification-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notification-icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.notification-content {
+  /* flex-grow: 1; */
+  display: flex;
+  flex-direction: column;
+  max-width: 200px; /* Ajusta según el diseño */
+}
+
+.message {
+  font-size: 16px;
+  margin: 0;
+  color: white;
+
+  /* ✅ Para manejar el texto largo con puntos suspensivos */
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Número de líneas antes de cortar */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word; /* Permite cortes de palabra si es necesario */
+}
+
+.timestamp {
+  font-size: 14px;
+  color: gray;
+}
+
+
+.notification-state .state {
+  width: 10px;
+  height: 10px;
+  background-color: red; /* Estado por defecto */
+  border-radius: 50%;
+}
+
+.notification-description {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 5px;
+}
+
+/* Para dispositivos más pequeños, ajustar el ancho */
+@media (max-width: 480px) {
+  .notification-content {
+    max-width: 150px;
+  }
+}

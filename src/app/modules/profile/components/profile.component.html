@@ -1,0 +1,23 @@
+<div class="profile-container" *ngIf="user">
+  <div class="p-header">
+    <div>
+      <img src="https://github.com/StivenAAmayaS.png" alt="Foto de perfil" class="p-avatar" />
+    </div>
+    <span>{{ user.username }}</span>
+  </div>
+
+  <nav class="p-nav"> 
+    <ul>
+      <!-- <li><a (click)="showSection('posts')">Publicaciones</a></li> -->
+      <!-- <li><a (click)="showSection('info')">Información del usuario</a></li> -->
+      <li><a routerLink="/profile/articles">Publicaciones</a></li>
+      <li><a routerLink="/profile">Información del usuario</a></li>
+    </ul>
+
+    <div>
+      <button (click)="editProfile()">Editar Perfil</button>
+    </div>
+  </nav>
+
+  <router-outlet></router-outlet>
+</div>

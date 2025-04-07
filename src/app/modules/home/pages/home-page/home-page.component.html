@@ -1,0 +1,17 @@
+<div class="home-container">
+  <!-- Hero Section -->
+   <app-hero-section></app-hero-section>
+
+   <ng-container *ngIf="isAuthenticated; else guestContent">
+    <!-- Contenido para usuarios autenticados -->
+    <!-- <app-user-dashboard></app-user-dashboard> -->
+     Usuario autenticado
+   </ng-container>
+
+   <!-- Contenido para visitantes -->
+    <ng-template #guestContent>
+      <app-features-section></app-features-section>
+      <!-- Others -->
+    </ng-template>
+</div>
+

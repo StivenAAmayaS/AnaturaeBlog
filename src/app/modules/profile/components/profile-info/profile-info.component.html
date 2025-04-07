@@ -1,0 +1,12 @@
+<section class="p-info">
+  <h2>Información</h2>
+  <div>
+    <p><strong>Nombres:</strong> {{ user.firstnames || "vacio" }}</p>
+    <p><strong>Apellidos:</strong> {{ user.lastnames || "vacio" }}</p>
+    <p><strong>Nombre de usuario:</strong> {{ user.username }}</p>
+    <p><strong>Correo Electrónico:</strong> {{ user.email }}</p>
+    <p><strong>Contraseña:</strong> *********</p>
+  </div>
+
+  <button (click)="showUser()">Usuario Info</button>
+</section>

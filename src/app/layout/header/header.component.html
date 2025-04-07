@@ -1,0 +1,79 @@
+<nav class="navbar">
+  <span class="navbar-brand">
+    <img src="./assets/logo.png" alt="Logo" width="54" height="54" />
+    LOGO
+  </span>
+
+  <button class="navbar-toggler" (click)="toggleMenu">☰</button>
+
+  <ng-container *ngIf="user else publicNav">
+    <div class="navbar-collapse">
+
+      <ul class="navbar-nav">
+        <li class="nav-link"><a routerLink="/">Inicio</a></li>
+        <li class="nav-link"><a routerLink="/articles">Articulos</a></li>
+        <li class="nav-link"><a routerLink="/dashboard">Dashboard</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <!-- Create Articles -->
+        <div class="create-actions actions">
+          <button class="create-button">📝</button>
+          <div class="dropdown-menu">
+            <a routerLink="/articles/create">📝 Crear articulo</a>
+            <!-- <a routerLink="/create/project">📝 Crear proyecto</a> -->
+          </div>
+        </div>
+        <!-- Notifications -->
+        <div class="notification-actions actions">
+          <button class="notification-button">🔔</button>
+          <div class="dropdown-menu">
+            <h1 style="color: #fff; font-size: 20px;">Notificaciones</h1>
+            <a routerLink="/notifications">
+              <div class="notification-container">
+                <!-- Image notification -->
+                <div class="notification-icon">
+                  <img src="https://scontent.fbog20-1.fna.fbcdn.net/v/t39.30808-1/340002826_1162906717716426_7600509543437157993_n.jpg?stp=cp0_dst-jpg_s56x56_tt6&_nc_cat=104&ccb=1-7&_nc_sid=fe756c&_nc_eui2=AeGR1iwIkzwB3aEhBqzBuobC34cBHTnHqObfhwEdOceo5n2SQSNMJCxkYn-mJkyfzMEfMUGoKAbDmMx2DRrIzVNu&_nc_ohc=nqzGMiNe6r0Q7kNvgFl1EZh&_nc_oc=AdkceA9Cd7FqUVw0yWapgRkIRnlNyIHiYmBMRz59MVLwIL-5Me1m_0x-ufdcXQnE9xE&_nc_zt=24&_nc_ht=scontent.fbog20-1.fna&_nc_gid=H4BtHzZ-nE5t2b9c_7rrEQ&oh=00_AYEv2e0i-GFEJbF0Q_53DlI-da2ixUgQQNPHI8i7PAZZmQ&oe=67F13437" alt="" />
+                </div>
+                <!-- Notification content -->
+                <div class="notification-content">
+                  <p class="message">Esta es una notificacion enviada desde el servidor.</p>
+                  <span class="timestamp">10 h</span>
+                </div>
+                <!-- Notification State -->
+                <div class="notification-state">
+                  <span class="state"></span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <!-- User Settings & Profile -->
+        <div class="user-actions actions">
+          <img src="https://github.com/StivenAAmayaS.png/" alt="" width="42" height="42" style="border-radius: 50%;" class="navbar-avatar"/>
+          <div class="dropdown-menu">
+            <a routerLink="/profile">👤 Perfil</a>
+            <a routerLink="/settings">⚙️ Configuración</a>
+            <button (click)="logout()" class="">🔒 Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template class="navbar-collapse" #publicNav>
+    <div class="navbar-collapse">
+
+      <ul class="navbar-nav">
+        <li class="nav-link"><a routerLink="/">Inicio</a></li>
+        <li class="nav-link"><a routerLink="/about">Acerca de</a></li>
+        <li class="nav-link"><a routerLink="/contact">Contacto</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <button><a routerLink="/auth/login">Inicia Sesión</a></button>
+      </div>
+    </div>
+  </ng-template>
+
+</nav>

@@ -1,0 +1,61 @@
+<div class="register-container">
+  <h2>Registro</h2>
+  <img src="./assets/logo.png" alt="logo" width="64" height="64" />
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- 🟩 Username -->
+    <div class="form-group">
+      <div>
+        <label for="username">Nombre de usuario</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder=""
+        />
+      </div>
+      <div *ngIf="f['username'].touched && f['username'].errors" class="error">
+        <span *ngIf="f['username'].errors['required']"
+          >El nombre de usuario es obligatorio.</span
+        >
+        <span *ngIf="f['username'].errors['minlength']"
+          >Debe tener mas de 6 caracteres.</span
+        >
+      </div>
+    </div>
+
+    <!-- 🟩 Email -->
+    <div class="form-group">
+      <div>
+        <label for="email">Correo electrónico</label>
+        <input type="text" id="email" formControlName="email" placeholder="" />
+      </div>
+      <div *ngIf="f['email'].touched && f['email'].errors" class="error">
+        <span *ngIf="f['email'].errors['required']"
+          >El correo electrónico es obligatorio.</span
+        >
+        <span *ngIf="f['email'].errors['email']"
+          >Formato de correo inválido.</span
+        >
+      </div>
+    </div>
+
+    <!-- 🟩 Password -->
+    <app-password-input
+      [control]="f['password']"
+      label="Contraseña"
+    ></app-password-input>
+
+    <!-- 🟩 Confirm password-->
+    <app-confirm-password-input
+      [passwordControl]="f['password']"
+      [confirmControl]="f['confirmPassword']"
+      label="Confirmar Contraseña"
+    >
+    </app-confirm-password-input>
+
+    <button type="submit" [disabled]="registerForm.invalid">Registrarse</button>
+  </form>
+  <br />
+  <span>¿Ya tienes una cuenta? <a href="/auth/login">Inicia sesión</a></span>
+</div>
