@@ -54,7 +54,7 @@
           <div class="dropdown-menu">
             <a routerLink="/profile">👤 Perfil</a>
             <a routerLink="/settings">⚙️ Configuración</a>
-            <button (click)="logout()" class="">🔒 Cerrar sesión</button>
+            <app-button label="🔒 Cerrar sesión" (clicked)="logout()"></app-button>
           </div>
         </div>
       </div>
@@ -71,7 +71,7 @@
       </ul>
 
       <div class="navbar-actions">
-        <button><a routerLink="/auth/login">Inicia Sesión</a></button>
+        <app-button label="Inicia Sesión" routerLink="/auth/login" background="#17a2b8"></app-button>
       </div>
     </div>
   </ng-template>

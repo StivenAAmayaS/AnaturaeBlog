@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { passwordValidator } from '@shared/validators/password-validator';
+import { passwordMatchVaalidator } from '@shared/validators/password-match.validator';
+import { weakPasswordValidator } from '@shared/validators/password-validator';
 
 @Component({
   selector: 'app-reset-password',
@@ -15,8 +16,10 @@ export class ResetPasswordComponent {
   constructor(private fb: FormBuilder, private route: ActivatedRoute) {
     this.token = this.route.snapshot.queryParams['token'] || '';
     this.resetPasswordForm = this.fb.group({
-      newPassword: new FormControl('', [Validators.required, passwordValidator()]),
+      newPassword: new FormControl('', [Validators.required, weakPasswordValidator()]),
       confirmPassword: new FormControl('', [Validators.required]),
+    }, {
+      validators: passwordMatchVaalidator("newPassword", "confirmPassword")
     });
   }
 

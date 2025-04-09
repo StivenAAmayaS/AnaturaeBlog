@@ -1,0 +1,26 @@
+<div class="form-field" [formGroup]="formGroup">
+  <label class="floating-label">
+    <input 
+      [type]="type" 
+      [formControlName]="controlName" 
+      [id]="controlName"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      [required]="true" 
+      [class.invalid]="isTouched && control?.invalid"
+    />
+    <span>{{ label }}</span>
+  </label>
+
+  <!-- 🟥 Errores de validación -->
+  <div class="error" *ngIf="errorMessagesList.length > 0">
+    <small *ngFor="let message of errorMessagesList">{{ message }}</small>
+  </div>
+
+  <!-- 🟩 Criterios de contraseña -->
+  <app-password-criteria 
+    *ngIf="type === 'password' && showCriteria" 
+    [control]="control"
+    [isFocused]="isFocused"
+  ></app-password-criteria>
+</div>

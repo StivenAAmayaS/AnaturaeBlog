@@ -1,0 +1,42 @@
+.auth-container {
+  margin: 1rem 0;
+  padding: 20px;
+  width: 100%;
+  min-width: 380px;
+  background-color: #dddd;
+}
+
+.auth-header,
+.auth-footer {
+  text-align: center;
+}
+
+.auth-header h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.auth-header img {
+  width: 100px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.auth-form form{
+  display: flex;
+  flex-direction: column;
+  /* gap: 15px; */
+}
+
+.auth-form .text-right {
+  margin-bottom: 1rem;
+}
+
+.btn-submit {
+  background-color: red;
+  padding: 1rem;
+}
+.auth-footer {
+  margin-top: 20px;
+}
+

@@ -1,0 +1,44 @@
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.floating-label {
+  display: block;
+  position: relative;
+}
+
+.floating-label input {
+  width: 100%;
+  padding: 1rem 0.5rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.floating-label span {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.5rem;
+  color: #777;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.floating-label input:focus + span,
+.floating-label input:not(:placeholder-shown):valid + span {
+  top: -0.6rem;
+  left: 0.4rem;
+  font-size: 0.75rem;
+  background: white;
+  padding: 0 0.25rem;
+  color: #333;
+}
+
+input.invalid {
+  border-color: red;
+}
+
+.error {
+  color: red;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}

@@ -1,61 +1,63 @@
-<div class="register-container">
-  <h2>Registro</h2>
-  <img src="./assets/logo.png" alt="logo" width="64" height="64" />
+    
 
-  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-    <!-- 🟩 Username -->
-    <div class="form-group">
-      <div>
-        <label for="username">Nombre de usuario</label>
-        <input
-          type="text"
-          id="username"
-          formControlName="username"
-          placeholder=""
-        />
-      </div>
-      <div *ngIf="f['username'].touched && f['username'].errors" class="error">
-        <span *ngIf="f['username'].errors['required']"
-          >El nombre de usuario es obligatorio.</span
-        >
-        <span *ngIf="f['username'].errors['minlength']"
-          >Debe tener mas de 6 caracteres.</span
-        >
-      </div>
-    </div>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  
+  <!-- 🟩 Username -->
+  <app-floating-input
+    [formGroup]="registerForm"
+    controlName="username"
+    label="Nombre de usuario"
+    type="text"
+    [errorMessages]="{
+      required: 'El nombre de usuario es requerido.',
+      minlength: 'Debe tener mas de 6 caracteres.'
+    }"
+  ></app-floating-input>
 
-    <!-- 🟩 Email -->
-    <div class="form-group">
-      <div>
-        <label for="email">Correo electrónico</label>
-        <input type="text" id="email" formControlName="email" placeholder="" />
-      </div>
-      <div *ngIf="f['email'].touched && f['email'].errors" class="error">
-        <span *ngIf="f['email'].errors['required']"
-          >El correo electrónico es obligatorio.</span
-        >
-        <span *ngIf="f['email'].errors['email']"
-          >Formato de correo inválido.</span
-        >
-      </div>
-    </div>
+  <!-- 🟩 Email -->
+  <app-floating-input
+    [formGroup]="registerForm"
+    controlName="email"
+    label="Correo electrónico"
+    type="email"
+    [errorMessages]="{
+      required: 'El correo electrónico es requerido.',
+      email: 'Debe ser un correo válido.'
+    }"
+  ></app-floating-input>
+  
+  <!-- 🟩 Password -->
+  <app-floating-input
+    [formGroup]="registerForm"
+    controlName="password"
+    label="Contraseña"
+    type="password"
+    [showCriteria]="true"
+    [errorMessages]="{
+      required: 'La contraseña es requerida.',
+      weakPassword: 'La contraseña no cumple con los requisitos.'
+    }"
+  ></app-floating-input>
 
-    <!-- 🟩 Password -->
-    <app-password-input
-      [control]="f['password']"
-      label="Contraseña"
-    ></app-password-input>
+  <!-- 🟩 Confirm password-->
+  <app-floating-input
+    [formGroup]="registerForm"
+    controlName="confirmPassword"
+    label="Confirmar contraseña"
+    type="password"
+    [errorMessages]="{
+      required: 'Campo es requerido.',
+      passwordMismatch: 'Las contraseñas no coinciden.'
+    }"
+  ></app-floating-input>
 
-    <!-- 🟩 Confirm password-->
-    <app-confirm-password-input
-      [passwordControl]="f['password']"
-      [confirmControl]="f['confirmPassword']"
-      label="Confirmar Contraseña"
-    >
-    </app-confirm-password-input>
-
-    <button type="submit" [disabled]="registerForm.invalid">Registrarse</button>
-  </form>
-  <br />
-  <span>¿Ya tienes una cuenta? <a href="/auth/login">Inicia sesión</a></span>
-</div>
+  <!-- 🟩 Button submit -->
+  <app-button
+    label="Registrate"
+    type="submit"
+    [disabled]="registerForm.invalid"
+    backgroung="#28a745"
+    [fullWidth]="true"
+    className="btn-submit"
+  ></app-button>
+</form>
