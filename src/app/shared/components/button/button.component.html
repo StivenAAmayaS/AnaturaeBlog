@@ -1,36 +1,8 @@
-<ng-container *ngIf="routerLink else normalButton">
-  <a 
-    [routerLink]="routerLink"
-    (click)="clicked.emit()"
-    class="custom-button"
-    [ngStyle]="{
-      'background-color': background,
-      'color': color,
-      'width': fullWidth ? '100%' : 'auto',
-      'text-align': 'center',
-      'display': 'inline-block',
-      'padding': '0.75rem 1.25rem',
-      'text-decoration': 'none'
-    }"
-  >
-   {{ label }} 
-  </a>
-</ng-container>
+<button (click)="clicked.emit()" [type]="type" [disabled]="disabled" class="custom-button">
+  <ng-content></ng-content>
+</button>
 
-<ng-template #normalButton>
 
-  <button
-    [type]="type"
-    (click)="clicked.emit()"
-    [disabled]="disabled"
-    [ngStyle]="{
-      'background-color': background,
-      'color': color,
-      'width': fullWidth ? '100%' : 'auto' 
-    }"
-    [ngClass]="className"
-    class="custom-button"
-  >
-  {{ label }}
-  </button>
-</ng-template>
+<!-- Usage:  -->
+<!-- <app-button type="submit" [disabled]="form.invalid" class="primary" style="--button-color: #787ADF">Submit</app-button> -->
+

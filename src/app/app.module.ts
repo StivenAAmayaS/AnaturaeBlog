@@ -5,27 +5,25 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CoreModule } from '@core/core.module';
-import { SkeletonComponent } from './layout/skeleton/skeleton.component';
-import { FooterComponent } from './layout/footer/footer.component';
-import { HeaderComponent } from './layout/header/header.component';
 import { SharedModule } from '@shared/shared.module';
 import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { DataModule } from '@data/data.module';
+import { HeadroomModule } from '@ctrl/ngx-headroom';
+import { LayoutModule } from '@layout/layout.module';
 
 @NgModule({
   declarations: [
     AppComponent,
-    SkeletonComponent,
-    FooterComponent,
-    HeaderComponent,
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
+    LayoutModule,
     AppRoutingModule,
     CoreModule,
     DataModule,
-    SharedModule
+    SharedModule,
+    HeadroomModule
   ],
   providers: [
     {

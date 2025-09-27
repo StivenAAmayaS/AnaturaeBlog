@@ -1,0 +1,93 @@
+.main-editor {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+
+}
+
+::ng-deep .ql-container {
+  border-radius: 8px;
+  border: 1px solid #cde0cd;
+}
+
+::ng-deep .ql-editor {
+  height: 380px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 1rem;
+  color: #2f402f;
+  /* border-radius: 8px; */
+  background-color: #f9fcf7;
+}
+
+::ng-deep .ql-toolbar {
+  border-radius: 8px 8px 0 0;
+  background-color: #eaf5e9;
+}
+
+:ng-deep .ql-editor h1 {
+  content: "Hola";
+  display: flex;
+  text-align: center;
+}
+
+::ng-deep .ql-editor img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 6px;
+}
+
+::ng-deep .ql-font-roboto {
+  font-family: 'Roboto', sans-serif;
+}
+
+::ng-deep.ql-font-serif {
+  font-family: serif;
+}
+
+::ng-deep .ql-font-monospace {
+  font-family: monospace;
+}
+
+::ng-deep .ql-font-arial {
+  font-family: Arial, sans-serif;
+}
+
+::ng-deep .ql-font-times-new-roman {
+  font-family: 'Times New Roman', serif;
+}
+
+::ng-deep .ql-toolbar .ql-font .ql-picker-label[data-value="roboto"]::before,
+::ng-deep .ql-toolbar .ql-font .ql-picker-item[data-value="roboto"]::before {
+  content: "Roboto";
+  font-family: 'roboto', sans-serif;
+}
+
+::ng-deep .ql-toolbar .ql-font .ql-picker-label[data-value="serif"]::before,
+::ng-deep .ql-toolbar .ql-font .ql-picker-item[data-value="serif"]::before {
+  content: "Serif";
+  font-family: serif;
+}
+
+::ng-deep .ql-toolbar .ql-font .ql-picker-label[data-value="monospace"]::before,
+::ng-deep .ql-toolbar .ql-font .ql-picker-item[data-value="monospace"]::before {
+  content: "Monospace";
+  font-family: monospace;
+}
+
+::ng-deep .ql-toolbar .ql-font .ql-picker-label[data-value="arial"]::before,
+::ng-deep .ql-toolbar .ql-font .ql-picker-item[data-value="arial"]::before {
+  content: "Arial";
+  font-family: Arial, sans-serif;
+}
+
+::ng-deep .ql-toolbar .ql-font .ql-picker-label[data-value="times-new-roman"]::before,
+::ng-deep .ql-toolbar .ql-font .ql-picker-item[data-value="times-new-roman"]::before {
+  content: "Times New Roman";
+  font-family: 'Times New Roman', serif;
+}

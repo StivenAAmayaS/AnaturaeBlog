@@ -1,0 +1,36 @@
+.quotes-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 140px;
+  background: #f2f2f2;
+  color: #333;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  padding: 2rem;
+  position: relative;
+  text-align: center;
+  font-style: italic;
+  overflow: hidden;
+}
+
+.quotes-section img {
+  position: absolute;
+  width: 100%;
+  object-fit: cover;
+}
+
+.quote {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  position: absolute;
+  max-width: 90%;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 2px 2px 3px rgba(0,0,0,0.8 );
+}
+
+
+.quote.active {
+  opacity: 1;
+  position: relative;
+}

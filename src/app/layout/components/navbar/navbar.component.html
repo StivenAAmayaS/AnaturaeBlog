@@ -1,0 +1,118 @@
+<ng-template #sharedBrand>
+   <!-- 🟩 BRAND -->
+  <div class="navbar-brand">
+    <div class="navbar-identity">
+      <img src="./assets/logo.png" alt="Logo" width="54" height="54" />
+      <span class="navbar-title">LOGO</span>
+    </div>
+    <!-- 🟩 TOGGLE MENU -->
+    <button class="navbar-toggle" (click)="toggleMenu" aria-label="Abrir Menu">☰</button>
+  </div>
+</ng-template>
+
+
+
+
+<ng-container *ngIf="user; else publicNavbar">
+  <header class="navbar" #navbar>
+    <!-- 🟩 BRAND AND TOGGLE MENU -->
+    <ng-container *ngTemplateOutlet="sharedBrand"></ng-container>
+
+    <!-- 🟩 NAVIGATION USER -->
+    <nav class="nav-user">
+      <ul class="nav-links">
+        <li>
+          <a class="nav-link" routerLink="/dashboard">🏠</a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="/articles/create">📝</a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="/notifications">🔔</a>
+        </li>
+        <li>
+          <!-- 🟩 DROPDOWN MENU PROFILE USER -->
+          <div class="dropdown">
+            <a>
+              <app-avatar [src]="user?.url_avatar" [alt]="user.username" [size]="34"></app-avatar>
+            </a>
+
+            <div class="drop-content">
+              <!-- DROP TOP -->
+              <div class="drop-top">
+                <a [routerLink]="['/profile', user.username, 'articles']">
+                  <app-avatar [size]="64"></app-avatar>
+                  <div class="user-info">
+                    <b class="ls-u">{{ user.username }}</b>
+                    <span class="ls-p">Ver perfil</span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- DROP LINKS  -->
+              <nav class="drop-links">
+                <div class="divider"></div>
+                <ul>
+                  <li>
+                    <a class="drop-link" routerLink="/settings">Configuración</a>
+                  </li>
+                  <li>
+                    <a  class="drop-link" routerLink="/contact">Contáctanos</a>
+                  </li>
+                  <li>
+                    <a class="drop-link" routerLink="/help">Ayuda</a>
+                  </li>
+                </ul>
+              </nav>
+
+              <!-- DROP BOTTOM -->
+              <div class="drop-bottom">
+                <div class="divider"></div>
+                <a (click)="logout()">Cerrar Sesión</a>
+              </div>
+            </div>
+
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+  </header>
+</ng-container>
+
+
+
+
+<ng-template #publicNavbar>
+  <header class="navbar">
+    <!-- 🟩 BRAND AND TOGGLE MENU -->
+    <ng-container *ngTemplateOutlet="sharedBrand"></ng-container>
+
+    <!-- 🟩 PUBLIC NAVIGATION -->
+    <nav class="nav-user">
+      <ul class="nav-links">
+        <li>
+          <a class="nav-link" href="#hero">Inicio</a>
+        </li>
+        <li>
+          <a class="nav-link" routerLink="/articles">Articulos</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#about">Acerca de</a>
+        </li>
+        <li>
+          <a class="nav-link" href="#contact">Contacto</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 🟩 AUTH BUTTONS -->
+    <div class="nav-auth-buttons">
+      <a routerLink="/auth/register">Registrate</a>
+
+      <a class="btn btn-primary" routerLink="/auth/login">Inicia Sesión</a>
+    </div>
+
+  </header>
+</ng-template>
+

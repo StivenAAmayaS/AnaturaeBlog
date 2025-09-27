@@ -1,1 +1,36 @@
-<p>profile-articles works!</p>
+<div *ngIf="loading"> Cargando artículos...</div>
+
+<div *ngIf="!loading && articles.length === 0">
+  <p>Este usuario aún no ha publicado ningún artículo. </p>
+</div>
+
+<div *ngIf="!loading && articles.length > 0" class="articles-container">
+  <article *ngFor="let article of articles" class="article-card">
+    <header class="article-header">
+      <h3 class="article-title">{{ article.title }}</h3>
+    </header>
+
+    <section class="article-content">
+      <p class="article-description">{{ article.description }}</p>
+    </section>
+
+    <footer class="article-footer">
+      <div class="article-meta">
+        <small class="publish-date">Publicado en {{ article.created_at | date:'mediumDate' }}</small>
+        <div class="engagement">
+          <span class="likes">{{ article.likes_count }} me gusta</span>
+          <span class="comments">{{ article.comments_count }} comentarios</span>
+        </div>
+      </div>
+
+      <div class="article-actions">
+        <button 
+          class="like-button" 
+          [class.liked]="article.hasLiked">
+          {{ article.hasLiked ? 'Te gusta' : 'Me gusta' }}
+        </button>
+        <a [routerLink]="['/articles', article.slug]" class="read-more">Leer más</a>
+      </div>
+    </footer>
+  </article>
+</div>

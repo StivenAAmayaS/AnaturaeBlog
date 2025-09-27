@@ -18,7 +18,7 @@ export const AUTH_PAGE_CONFIG: Record<string,
       linkTo: '/auth/login'
     },
     forgot: {
-      title: 'Recupera tu contraseña',
+      title: 'Recupera tu cuenta',
       message: 'Volver al inicio de sesión',
       linkText: 'volver',
       linkTo: '/auth/login'

@@ -1,0 +1,50 @@
+
+<form [formGroup]="form" class="editor-form" (ngSubmit)="onSubmit()">
+
+
+  <app-image-principal></app-image-principal>
+
+  <div class="field">
+
+    <!-- <div [textContent]="form.get('title')?.value"></div> -->
+      <div
+      #editable
+      class="editable-title"
+      contenteditable="true"
+      (input)="onEditableChange($event, 'title')"
+      [class.empty]="getLength('title') === 0"
+      [attr.data-placeholder]="'Escribe el título aquí...'"
+      [attr.data-control]="'title'"
+      (beforeinput)="onBeforeInput($event, 'title')"
+      ></div>
+
+      <small class="char-count">{{ getLength('title') }}/100</small>
+    <label  for="title">Título:</label>
+  </div>
+
+   <div class="field">
+     <div
+     #editable
+     class="editable-description"
+     contenteditable="true"
+     (input)="onEditableChange($event, 'description')"
+     [class.empty]="getLength('description') === 0"
+     [attr.data-placeholder]="'Escribe una descripción...'"
+     [attr.data-control]="'description'"
+     (beforeinput)="onBeforeInput($event, 'description')"
+     ></div>
+     <small class="char-count">{{ getLength('description') }}/300</small>
+     <label for="description">Descripción:</label>
+  </div>
+
+
+  <app-tags-input [tagsControl]="tagsControl"></app-tags-input>
+
+  <div>
+    <label for="">Contenido:</label>
+    <app-rich-text-editor [control]="contentControl"></app-rich-text-editor>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>
+

@@ -1,0 +1,101 @@
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+
+  .field {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .editable-title,
+    .editable-description {
+      border-bottom: 1px solid #ccc;
+      padding: 0.5rem 0 0.5rem ;
+      outline: none;
+      white-space: pre-wrap;
+      line-height: 1;
+      transition: border-color 0.3s ease;
+
+      &:focus {
+        border-bottom: 2px solid #007bff;
+      }
+
+      &:focus ~ .char-count
+      {
+        color: #007bff;
+      }
+
+
+
+
+      &::before {
+        content: attr(data-placeholder);
+        color: #aaa;
+        position: absolute;
+        pointer-events: none;
+        display: block;
+      }
+
+      &.empty::before {
+        display: block;
+      }
+
+      &:not(.empty)::before {
+        display: none;
+      }
+    }
+
+    .editable-title {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .editable-description {
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .char-count {
+      font-size: 0.8rem;
+      color: #999;
+      position: absolute;
+      right: 1rem;
+      bottom: -1.2rem;
+    }
+
+
+  }
+
+  button[type='submit'] {
+    align-self: flex-start;
+    padding: 0.6rem 1.4rem;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+
+
+.field:has(.editable-title:focus) label,
+.field:has(.editable-description:focus) label {
+  color: #007bff;
+
+}

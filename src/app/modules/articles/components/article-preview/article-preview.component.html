@@ -1,0 +1,40 @@
+<!-- <div class="pr">
+  <div class="c1">a</div>
+  <div class="c2">
+    <div>b</div>
+    <div class="o">c</div>
+  </div>
+</div> -->
+
+<article class="preview-card">
+  <div class="image-container">
+    <img *ngIf="article.imageURL" [src]="'http://localhost:8080' + article.imageURL" alt="{{ article.title }}" />
+  </div>
+
+  <div class="card-content">
+    <h2 class="title">{{ article.title }}</h2>
+    <p class="summary">{{ article.description }}</p>
+
+    <div class="meta">
+      <span class="author">{{ article.author }}</span>
+
+      <span class="date">{{ article.created_at | date: 'mediumDate' }}</span>
+
+      <div class="engagement">
+        <span class="likes">❤️ {{ article.likes_count || 0 }}</span>
+        <span class="comments">💬 {{ article.comments_count || 0 }}</span>
+      </div>
+
+
+    </div>
+
+
+
+    <div class="read-more-wrapper">
+      <a [routerLink]="['/articles', article.slug]" class="read-more">Leer más</a>
+    </div>
+
+  </div>
+
+
+</article>

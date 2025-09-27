@@ -1,13 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ArticleListComponent } from './components/article-list/article-list.component';
-import { ArticleCreateComponent } from './components/article-create/article-create.component';
-import { ArticleDetailComponent } from './components/article-detail/article-detail.component';
+import { ArticleCreateComponent } from './pages/article-create/article-create.component';
+import { ArticleEditComponent } from './pages/article-edit/article-edit.component';
+import { ArticleListComponent } from './pages/article-list/article-list.component';
+import { ArticleViewComponent } from './pages/article-view/article-view.component';
+import { authGuard } from '@core/guards/auth.guard';
 
 const routes: Routes = [
   { path: "", component: ArticleListComponent },
-  { path: "create", component: ArticleCreateComponent },
-  { path: ":id", component: ArticleDetailComponent },
+  { path: "create", component: ArticleCreateComponent, canActivate: [authGuard] },
+  { path: "edit/:id", component: ArticleEditComponent, canActivate: [authGuard] },
+  { path: ":slug", component: ArticleViewComponent},
 ];
 
 @NgModule({

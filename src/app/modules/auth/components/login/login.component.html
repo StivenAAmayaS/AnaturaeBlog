@@ -2,10 +2,10 @@
   <!-- 🟩 Email -->
    <app-floating-input
     [formGroup]="loginForm"
-    controlName="email"
-    label="Correo electrónico"
-    type="email"
-    [errorMessages]="{required: 'Este campo es obligatorio.', email: 'Correo electrónico inválido.'}"
+    controlName="identifier"
+    label="Nombre de usuario o correo electrónico"
+    type="text"
+    [errorMessages]="{required: 'Este campo es obligatorio.', identifier: 'Credenciales inválidas.'}"
    ></app-floating-input>
 
   <!-- 🟩 Password -->
@@ -17,18 +17,11 @@
     [errorMessages]="{required: 'Este campo es obligatorio.', minlength: 'Mínimo 8 caracteres.'}"
    ></app-floating-input>
 
- 
+
 
   <div class="text-right">
-    <a routerLink="/auth/forgot-password" class="forgot-link">¿Olvidaste tu contraseña?</a>
+    <a routerLink="/auth/forgot-password" class="forgot-link underline">¿Olvidaste tu contraseña?</a>
   </div>
 
-  <app-button 
-    label="Ingresar"
-    type="submit"
-    [disabled]="loginForm.invalid"
-    background="#28a745"
-    [fullWidth]="true"
-    className="btn-submit"
-  ></app-button>
+  <button type="submit" class="btn btn-secondary" [disabled]="loginForm.invalid">Ingresar</button>
 </form>

@@ -1,0 +1,6 @@
+<div class="quotes-section">
+  <img src="assets/img/forest.jpg" alt="">
+  <div class="quote" *ngFor="let quote of quotes; let i = index" [class.active]="i === current">
+    {{ quote }}
+  </div>
+</div>

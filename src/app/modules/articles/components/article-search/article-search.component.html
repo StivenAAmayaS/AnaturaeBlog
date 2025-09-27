@@ -1,0 +1,15 @@
+<div class="search-container">
+  <input
+    type="text"
+    placeholder="Buscar por título (mín. 15 caracteres)"
+    [(ngModel)]="titleQuery"
+    (input)="onTitleInput()"
+  />
+
+  <input
+    type="text"
+    placeholder="Buscar por categoría"
+    [(ngModel)]="categoryQuery"
+    (input)="onCategoryInput()"
+  />
+</div>

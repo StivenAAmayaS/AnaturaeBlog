@@ -1,1 +1,28 @@
-<p>article-detail works!</p>
+<article class="article-detail">
+  <div class="image-wrapper">
+    <img *ngIf="article.imageURL" [src]="'http://localhost:8080' + article.imageURL" alt="{{ article.title }}" class="article-image" width="200px" />
+  </div>
+
+  <div class="content-wrapper">
+    <h1 class="title">{{ article.title }}</h1>
+    <p class="description">{{ article.description }}</p>
+
+    <div class="meta">
+      <span class="author">✍️ {{ article.author }}</span>
+      <span class="date">📅 {{ article.created_at | date: 'longDate' }}</span>
+      <div class="engagement">
+        <span class="likes">❤️ {{ article.likes_count || 0 }}</span>
+        <span class="comments">💬 {{ article.comments_count || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="categories">
+      <a *ngFor="let category of article.categories" class="category" [routerLink]="['/articles']" [queryParams]="{ category }">{{ category }}</a>
+    </div>
+
+    <hr />
+    <div [innerHTML]="article.content" class="main-content"></div>
+  </div>
+
+
+</article>

@@ -1,0 +1,76 @@
+.articles-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.article-card {
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.article-header {
+  margin-bottom: 0.5rem;
+
+  .article-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+
+.article-description {
+  margin: 0.75rem 0;
+  color: #444;
+}
+
+.article-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .article-meta {
+    font-size: 0.875rem;
+    color: #666;
+
+    .engagement {
+      margin-top: 0.25rem;
+      display: flex;
+      gap: 1rem;
+    }
+  }
+
+  .article-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    .like-button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &.liked {
+        background-color: #e91e63;
+        color: white;
+        border-color: #e91e63;
+      }
+    }
+
+    .read-more {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

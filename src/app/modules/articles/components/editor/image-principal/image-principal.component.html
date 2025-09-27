@@ -1,0 +1,8 @@
+<div class="image-wrapper">
+  <label for="image-input">Subir imagen</label>
+  <input type="file" accept="image/*" (change)="onFileChange($event)" id="image-input" hidden/>
+
+  <img [src]="imagePreview || ''" alt="Vista previa de la imagen"  width="200" class="img-prev"/>
+</div>
+
+

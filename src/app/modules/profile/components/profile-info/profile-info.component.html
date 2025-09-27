@@ -1,12 +1,79 @@
-<section class="p-info">
-  <h2>Información</h2>
-  <div>
-    <p><strong>Nombres:</strong> {{ user.firstnames || "vacio" }}</p>
-    <p><strong>Apellidos:</strong> {{ user.lastnames || "vacio" }}</p>
-    <p><strong>Nombre de usuario:</strong> {{ user.username }}</p>
-    <p><strong>Correo Electrónico:</strong> {{ user.email }}</p>
-    <p><strong>Contraseña:</strong> *********</p>
+<div *ngIf="userService.profile as profile" class="profile-info">
+
+  <app-avatar [src]="profile?.img_profile" [alt]="profile.username" [size]="120"></app-avatar>
+
+  <h1>{{ profile.fullname }} </h1>
+  <h2>&#64;{{ profile.username }}</h2>
+
+  <ng-container *ngIf="profile?.is_current_user; else otherProfile">
+    <div class="profile-actions">
+      <app-button (click)="editProfile()" class="primary">Editar Perfil</app-button>
+      <app-button class="primary"><a routerLink="/settings">⚙️</a></app-button>
+      <app-button [disabled]="true" class="primary">➡️</app-button>
+    </div>
+  </ng-container>
+
+  <ng-template #otherProfile>
+    <!-- <div style="display: inline-flex; gap: 10px;">
+      <app-button routerLink="/article" label="Editar Perfil" background="#4512AD" *ngIf="profile?.is_following; else follow"></app-button>
+      <app-button routerLink="/article" label="Editar Perfil" background="#89F2AD"></app-button>
+      <app-button routerLink="/article" label="Editar Perfil" background="#F3D29A"></app-button>
+    </div> -->
+    <div class="other-profile-actions">
+
+      <app-button *ngIf="profile?.is_following; else follow" (click)="unfollowUser()" class="primary">Dejar de seguir</app-button>
+      <app-button class="primary">Share</app-button>
+      <app-button class="primary" style="--button-color: #23AD29">Acciones (denunciar, bloquear)</app-button>
+
+      <ng-template #follow>
+        <button (click)="followUser()">Seguir</button>
+      </ng-template>
+    </div>
+  </ng-template>
+
+  <div class="profile-stats">
+    <a [routerLink]="['/profile', profile.username, 'followers']">
+      <strong>{{ profile.count_followers }}</strong>
+      <span style="margin-left: 6px;">Seguidores</span>
+    </a>
+    <a [routerLink]="['/profile', profile.username, 'following']">
+      <strong>{{ profile.count_followed }}</strong>
+      <span style="margin-left: 6px;">Seguidos</span>
+    </a>
   </div>
 
-  <button (click)="showUser()">Usuario Info</button>
-</section>
+  <div class="bio">
+    {{ profile.bio || 'No hay biografía disponible.' }}
+  </div>
+</div>
+
+<!-- <div>
+</div>
+<div>
+  <span>{{ profile.username }}</span>
+
+  <br>
+  <span>{{ profile.bio}}</span>
+
+  <br>
+  <span><a [routerLink]="['/profile', profile.username, 'following']">{{ profile.count_followed}} Seguidos</a></span>
+  <br>
+  <span><a [routerLink]="['/profile', profile.username, 'followers']">{{ profile.count_followers}} Seguidores</a></span>
+
+  <ng-container *ngIf="profile?.is_current_user; else otherProfile"> -->
+    <!-- <button (clicked)="editProfile()">Editar Perfil</button> -->
+  <!-- </ng-container>
+
+  <ng-template #otherProfile>
+    <button *ngIf="profile?.is_following; else follow">Dejar de seguir</button>
+    <ng-template #follow>
+      <button>Seguir</button>
+    </ng-template>
+  </ng-template>
+
+  <ul>
+    <li><a [routerLink]="['/profile', profile.username, 'articles']">Publicaciones</a></li>
+    <li><a [routerLink]="['/profile', profile.username]">Información</a></li>
+  </ul>
+
+</div> -->

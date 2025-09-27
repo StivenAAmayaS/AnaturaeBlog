@@ -10,13 +10,15 @@ import { filter, map } from 'rxjs';
 
 })
 export class AuthComponent {
+
+  sessionExpired = false;
+
   title = '';
   message = '';
   linkText = '';
   linkTo = '';
 
   constructor(private router: Router, private route: ActivatedRoute) {
-
   }
 
   ngOnInit() {
@@ -32,6 +34,10 @@ export class AuthComponent {
       .subscribe(route => {
         this.loadRouteData(route);
       });
+
+    this.route.queryParams.subscribe(params => {
+      this.sessionExpired = params['sesionExpired'] === 'true';
+    });
   }
 
   private loadRouteData(route: ActivatedRoute) {

@@ -8,7 +8,6 @@ import { weakPasswordValidator } from '@shared/validators/password-validator';
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
-  // styleUrl: './register.component.css'
 })
 export class RegisterComponent {
   registerForm: FormGroup;
@@ -29,7 +28,7 @@ export class RegisterComponent {
 
     return this.registerForm.controls as { [key: string]: FormControl };
   }
-  
+
   register() {
     const userData = this.registerForm.getRawValue();
 

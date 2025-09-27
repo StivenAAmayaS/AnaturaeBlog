@@ -1,0 +1,197 @@
+:host {
+  --color-navbar: #075B5E;
+  --bg-dropdown: #234C6A;
+  --button-color: #23AD90;
+  --bg-hover: rgba(255, 255, 255, 0.15);
+}
+
+/* ⭐ HEADROOM STYLES */
+.headroom--unpinned {
+  transform: translateY(-100%);
+}
+
+.headroom--pinned,
+.headroom--top{
+  transform: translateY(0%);
+}
+
+/* ⭐ NAVBAR CONTAINER */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--color-navbar, #075B5E);
+  display: flex;
+  justify-content: space-between;
+  place-items: center;
+  padding: 0.8rem 1.4rem;
+  transition: transform 0.3s ease-in-out  ;
+}
+
+/* ⭐ NAVBAR BRAND */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-logo {}
+
+.navbar-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ⭐ ICON TOGGLE MENU */
+.navbar-toggle {
+  height: min-content;
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #DDD;
+  line-height: 40px;
+}
+
+.navbar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+  .navbar-toggle {
+    display: block;
+  }
+}
+
+/* ⭐ NAVIGATION */
+
+.nav-user .nav-links {
+  display: flex;
+  place-items: center;
+  gap: 1rem;
+}
+
+.nav-user .nav-link {
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+  padding: 0.4rem 1rem;
+}
+
+.nav-user .nav-link:hover {
+  background-color: var(--bg-hover, rgba(255, 255, 255, 0.15));
+  border-radius: 6px;
+  text-decoration: none;
+  color: #fff;
+}
+
+
+/* ⭐ DROPDOWN */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.drop-content {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background-color: var(--bg-dropdown, #16389f);
+  color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  width: 250px;
+  padding: 10px 0;
+}
+
+.dropdown:hover .drop-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.dropdown:hover .drop-content::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  border-width: 0 8px 8px 8px;
+  border-style: solid;
+  border-color: transparent transparent var(--bg-dropdown) transparent;
+}
+
+.drop-content a {
+  display: flex;
+  padding: 0.8rem 1rem;
+}
+
+.drop-content a:hover {
+  background-color: var(--bg-hover, rgba(255, 255, 255, 0.15));
+}
+
+.drop-top a {
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.drop-top .user-info {
+  width: 100%;
+  display: flex;
+  gap: 0.4rem;
+  flex-direction: column;
+}
+
+.drop-top .ls-u {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.drop-top .ls-p {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  background-color: #999;
+}
+
+.drop-bottom a {
+  cursor: pointer;
+  background-color: var(--button-color, #23AD90);
+}
+
+.drop-bottom a:hover {
+  background-color: #1e8c7a;
+}
+
+
+/* ⭐ AUTH BUTTONS */
+
+.nav-auth-buttons {
+  display: flex;
+  gap: 0.8rem;
+  place-items: center;
+}
+
+.nav-auth-buttons .btn {
+
+}
+
+.nav-auth-buttons .btn a {
+  display: flex;
+  padding: 0.4rem 1rem;
+}

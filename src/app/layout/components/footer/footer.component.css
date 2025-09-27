@@ -1,0 +1,48 @@
+:host {
+  --footer-color: #075B5E;
+  --subfooter-color: #075B;
+}
+
+.footer {
+  background-color: var(--footer-color, #075B5E);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 2.8rem;
+  margin: auto;
+}
+
+.footer-logo {
+  display: inline-flex;
+  place-items: center;
+  gap: 1rem;
+}
+
+.footer-logo span {
+  font-size: 1.2rem;
+  font-weight: bold;
+  /* color: #aee0b3; */
+}
+
+.footer-links a {
+  /* color: #aee0b3; */
+  margin-right: 1rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 1.4rem 0;
+  background-color: var(--subfooter-color, #004f52);
+
+}

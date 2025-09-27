@@ -1,0 +1,17 @@
+<div>
+  <div *ngIf="loading"> Cargando seguidores...</div>
+
+  <div *ngIf="!loading && followers.length === 0">
+    <p>Este usuario aún no tiene seguidores.</p>
+  </div>
+
+  <div *ngIf="!loading && followers.length > 0" class="followers-container">
+    <ul>
+      <li *ngFor="let follower of followers">
+        <a [routerLink]="['/profile', follower.username]">
+          {{ follower.fullname }} ({{ follower.username }})
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

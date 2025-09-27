@@ -1,14 +1,20 @@
 <div class="auth-container">
-  <div class="auth-header">
-    <h2>{{ title }}</h2>
-    <img src="./assets/logo.png" alt="logo" />
-  </div>
-  
-  <div class="auth-form">
-    <router-outlet></router-outlet>
-  </div>
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>{{ title }}</h2>
+      <img src="./assets/logo.png" alt="logo" />
+    </div>
 
-  <div class="auth-footer">
-    <span>{{ message }}&nbsp;<a [routerLink]="linkTo">{{ linkText }}</a> </span>
+    <div class="auth-form">
+      <router-outlet></router-outlet>
+    </div>
+
+    <div class="auth-footer">
+      <span>{{ message }}&nbsp;<a [routerLink]="linkTo" class="underline">{{ linkText }}</a> </span>
+    </div>
   </div>
+</div>
+
+<div *ngIf="sessionExpired" class="alert alert-warning">
+  Tu sesión ha expirado. Por favor, inicia sesión nuevamente.
 </div>

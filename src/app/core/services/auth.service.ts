@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -6,37 +6,78 @@ import { tap } from 'rxjs/operators';
 import { environment } from '@environments/environment';
 import { jwtDecode } from 'jwt-decode';
 
+export interface RegisterRequest {
+  username: string;
+  email: string;
+  password: string;
+  fullname: string;
+}
+
+export interface LoginRequest {
+  identifier: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  data: {
+    user: {
+      id: number;
+      username: string;
+      fullname?: string;
+      avatarUrl?: string;
+    },
+    token: string;
+  },
+  success: boolean;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private tokenKey = 'auth-token';
-
   private apiUrl = environment.API_URL;
+
+  private tokenKey = environment.AUTH_TOKEN;
+  private userKey = environment.AUTH_USER;
+
 
   private userSubject = new BehaviorSubject<any>(null);
   public user$ = this.userSubject.asObservable();
 
 
   constructor(private http: HttpClient) {
+    this.loadStoredUser();
   }
 
-  register(userData: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/auth/register`, userData);
+  register(data: RegisterRequest): Observable<any> {
+    return this.http.post(`${this.apiUrl}/api/auth/register`, data);
   }
 
-  login(credentials: {email: string, password: string}) {
-    return this.http.post(`${this.apiUrl}/auth/login`, credentials).pipe(
+  login(data: LoginRequest): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/api/auth/login`, data).pipe(
       tap((response: any) => {
-        localStorage.setItem(this.tokenKey, response.token);
-        this.fetchUserInfo();
+        localStorage.setItem(this.tokenKey, response.data.token);
+        localStorage.setItem(this.userKey, JSON.stringify(response.data.user));
+        this.userSubject.next(response.data.user);
+        console.log(this.userSubject.value);
+
       })
     );
   }
 
+  forgotPassword(email: string, url_reset_password: string) {
+    // const params = new HttpParams().set('email', email);
+    return this.http.post<{ message: string, success: boolean }>(`${this.apiUrl}/api/auth/forgot-password`, {email, url_reset_password});
+  }
+
+  resetPassword(token: string, new_password: string) {
+    return this.http.post<{ message: string, success: boolean }>(`${this.apiUrl}/api/auth/reset-password`, { token, new_password });
+  }
+
   logout() {
-    localStorage.removeItem(this.tokenKey); // Elimina el token
+    this.removeToken();
+    this.removeStoredUser(); // Elimina el usuario almacenado
     this.userSubject.next(null); // Cambia el estado a "logged out"
     window.location.href = '/';
   }
@@ -46,7 +87,9 @@ export class AuthService {
   }
 
   getUserInfo() {
-    return this.userSubject.value;
+    console.log(this.userSubject.value);
+
+    return this.userSubject.value
   }
 
   isAuthenticated(): boolean {
@@ -78,6 +121,29 @@ export class AuthService {
         }
       }
     );
+  }
+
+  private loadStoredUser() {
+
+    const userJson = localStorage.getItem(this.userKey);
+
+    if (userJson) {
+      try {
+        const user = JSON.parse(userJson);
+        this.userSubject.next(user); // Actualiza el BehaviorSubject con el usuario almacenado
+      } catch {
+        this.removeStoredUser(); // Si hay un error al parsear, elimina el usuario almacenado
+      }
+    }
+  }
+
+  removeStoredUser() {
+    localStorage.removeItem(this.userKey);
+
+  }
+
+  removeToken() {
+    localStorage.removeItem(this.tokenKey);
   }
 }
 

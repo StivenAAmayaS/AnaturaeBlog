@@ -1,0 +1,27 @@
+<section class="articles-container">
+
+  <div class="articles-search">
+    <app-article-search (searchByTitle)="handleTitleSearch($event)" (searchByCategory)="handleCategorySearch"></app-article-search>
+  </div>
+
+
+  <div class="articles-grid">
+    <app-article-preview *ngFor="let article of articles" [article]="article"></app-article-preview>
+  </div>
+</section>
+
+<nav class="pagination">
+  <button (click)="goToPage(page - 1)" [disabled]="page === 0">Anteriror</button>
+
+  <span *ngFor="let p of [].constructor(totalPages); let i = index">
+    <button (click)="goToPage(i)" [class.active]="i === page">{{ i + 1 }}</button>
+  </span>
+
+  <button (click)="goToPage(page + 1)" [disabled]="page === totalPages - 1">Siguiente</button>
+</nav>
+
+
+<div class="pagination-info">
+  Mostrando {{ totalElements }} elementos en total <br>
+  Página {{ page + 1 }} de {{ totalPages }}
+</div>

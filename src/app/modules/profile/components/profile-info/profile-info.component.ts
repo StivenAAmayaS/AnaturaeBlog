@@ -1,20 +1,24 @@
 import { Component, Input } from '@angular/core';
-import { AuthService } from '@core/services/auth.service';
+import { UserService } from '@core/services/user.service';
 
 @Component({
   selector: 'app-profile-info',
   templateUrl: './profile-info.component.html',
 })
 export class ProfileInfoComponent {
-  user: any = null;
 
-  constructor(private authService: AuthService) {}
+  constructor(public userService: UserService) {}
 
-  ngOnInit(): void {
-    this.user = this.authService.getUserInfo();
+  followUser() {
+    console.log("userService: ", this.userService.profile);
+    this.userService.followUser(this.userService.profile?.username);
   }
 
-  showUser() {
-    console.log(this.user);
+  unfollowUser() {
+
+  }
+
+  editProfile() {
+    console.log("Edit profile clicked");
   }
 }

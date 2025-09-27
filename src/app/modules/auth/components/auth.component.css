@@ -1,9 +1,15 @@
 .auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.auth-card {
   margin: 1rem 0;
   padding: 20px;
-  width: 100%;
   min-width: 380px;
-  background-color: #dddd;
+  background-color: #e8e8e833;
 }
 
 .auth-header,

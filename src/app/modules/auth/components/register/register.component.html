@@ -1,7 +1,7 @@
-    
+
 
 <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-  
+
   <!-- 🟩 Username -->
   <app-floating-input
     [formGroup]="registerForm"
@@ -25,7 +25,7 @@
       email: 'Debe ser un correo válido.'
     }"
   ></app-floating-input>
-  
+
   <!-- 🟩 Password -->
   <app-floating-input
     [formGroup]="registerForm"
@@ -51,13 +51,5 @@
     }"
   ></app-floating-input>
 
-  <!-- 🟩 Button submit -->
-  <app-button
-    label="Registrate"
-    type="submit"
-    [disabled]="registerForm.invalid"
-    backgroung="#28a745"
-    [fullWidth]="true"
-    className="btn-submit"
-  ></app-button>
+  <button type="submit" class="btn btn-secondary"[disabled]=registerForm.invalid>Registrate</button>
 </form>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Article } from '@core/models/article.model';
 
 @Component({
   selector: 'app-article-detail',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './article-detail.component.css'
 })
 export class ArticleDetailComponent {
-
+  @Input() article!:  Article;
 }

@@ -1,0 +1,13 @@
+<section class="contact">
+  <div class="contact-container">
+    <h2>Contáctanos</h2>
+    <p>¿Tienes preguntas, ideas o quieres unirte a nuestra comunidad? Escríbenos.</p>
+
+    <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
+      <input type="text" name="name" ngModel placeholder="Nombre completo" required />
+      <input type="email" name="email" ngModel placeholder="Correo electrónico" required />
+      <textarea name="message" ngModel rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+      <button type="submit" [disabled]="!contactForm.valid">Enviar mensaje</button>
+    </form>
+  </div>
+</section>

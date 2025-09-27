@@ -4,10 +4,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 
-import { components }from './components';
+import { components } from './components';
 
 @NgModule({
-  declarations: [...components,],
+  declarations: [...components],
   imports: [
     FormsModule,
     ReactiveFormsModule,

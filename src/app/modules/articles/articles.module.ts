@@ -2,22 +2,26 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { ArticlesRoutingModule } from './articles-routing.module';
-import { ArticleCreateComponent } from './components/article-create/article-create.component';
-import { ArticleListComponent } from './components/article-list/article-list.component';
-import { ArticleDetailComponent } from './components/article-detail/article-detail.component';
 import { RouterModule } from '@angular/router';
+import { QuillModule } from 'ngx-quill';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { components } from './components';
+import { pages } from './pages';
 
 
 @NgModule({
   declarations: [
-    ArticleCreateComponent,
-    ArticleListComponent,
-    ArticleDetailComponent
+
+    ...components,
+    ...pages,
   ],
   imports: [
     CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
     RouterModule,
-    ArticlesRoutingModule
+    ArticlesRoutingModule,
+    QuillModule.forRoot()
   ]
 })
 export class ArticlesModule { }

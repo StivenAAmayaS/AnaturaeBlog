@@ -3,10 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { authGuard } from '@core/guards/auth.guard';
 import { EMPTY_STRING, INTERNAL_PATHS } from '@data/constants/routes';
 import { SkeletonComponent } from '@layout/skeleton/skeleton.component';
-import { AboutModule } from '@modules/about/about.module';
 import { ArticlesModule } from '@modules/articles/articles.module';
 import { AuthModule } from '@modules/auth/auth.module';
-import { ContactModule } from '@modules/contact/contact.module';
 import { DashboardModule } from '@modules/dashboard/dashboard.module';
 import { HomeModule } from '@modules/home/home.module';
 import { ProfileModule } from '@modules/profile/profile.module';
@@ -24,14 +22,6 @@ const routes: Routes = [
       {
         path: INTERNAL_PATHS.APP_DEFAULT,
         loadChildren: () => import('@modules/home/home.module').then((m): typeof HomeModule => m.HomeModule),
-      },
-      {
-        path: INTERNAL_PATHS.ABOUT,
-        loadChildren: () => import('@modules/about/about.module').then((m): typeof AboutModule => m.AboutModule),
-      },
-      {
-        path: INTERNAL_PATHS.CONTACT,
-        loadChildren: () => import('@modules/contact/contact.module').then((m): typeof ContactModule => m.ContactModule),
       },
       {
         path: INTERNAL_PATHS.AUTH,
@@ -55,7 +45,6 @@ const routes: Routes = [
       {
         path: INTERNAL_PATHS.ARTICLES,
         loadChildren: () => import('@modules/articles/articles.module').then((m): typeof ArticlesModule => m.ArticlesModule),
-        canActivate: [authGuard],
       },
       { path: '**', redirectTo: EMPTY_STRING, pathMatch: 'full' },
     ],

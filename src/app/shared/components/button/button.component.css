@@ -1,6 +1,21 @@
+:host {
+  --button-color: #cccccc;
+}
+
+:host(.primary) {
+  --button-color: #3a5a40;
+  --color-text: #fff;
+}
+
+:host(.secondary) {
+  --button-color: #6c757d;
+}
+
 .custom-button {
+  background-color: var(--button-color);
+  color: var(--color-text, #000);
   border: none;
-  padding: 0.75rem 1.25rem;
+  padding: 0.5rem 1.25rem;
   border-radius: 5px;
   font-size: 1rem;
   cursor: pointer;
@@ -14,4 +29,8 @@
 .custom-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.custom-button:hover:not(:disabled) {
+  filter: brightness(1.3);
 }

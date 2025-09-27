@@ -1,0 +1,16 @@
+<div class="tags-container">
+
+  <label for="tags">Etiquetas:</label>
+  <div class="tags-field">
+    <input [formControl]="tagInput" placeholder="Escribe una etiqueta..." (keyup.enter)="addTag()"/>
+    <button type="button" (click)="addTag()">Agregar</button>
+  </div>
+
+  <div class="tags-list">
+    <span *ngIf="tagsControl.controls.length === 0" class="no-tags">No hay etiquetas todavía</span>
+    <span *ngFor="let tag of tagsControl.controls; let i = index" class="tag-item">
+      #{{ tag.value }}
+      <button type="button" (click)="removeTag(i)" class="remove-tag">x</button>
+    </span>
+  </div>
+</div>
